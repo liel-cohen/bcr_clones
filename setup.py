@@ -13,8 +13,7 @@ setup(
         "plotly"
     ],
     extras_require={
-        "hilary": ["hilary>=0.1.0"],
-        "all": ["hilary>=0.1.0"]
+        "hilary": ["hilary>=0.1.0"]
     },
     author="Liel Cohen Lavi",
     description="A package for BCR clone assignment using V-J gene combinations, CDR3 length and hierarchical clustering using hamming distance",

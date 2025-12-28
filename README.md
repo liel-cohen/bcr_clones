@@ -1,6 +1,6 @@
 # BCR Clones
 
-A Python package for B-cell receptor (BCR) clone assignment and analysis.
+A Python package for B-cell receptor (BCR) clone assignment and analysis. BCR clone assignment is performed by first grouping by V-J gene combinations and CDR3 length, then performing hierarchical clustering using hamming distance on each subgroup and splitting to clones using a selected threshold.
 
 ## Features
 
@@ -33,43 +33,21 @@ The package requires Python 3.6+ and the following packages:
 
 2. Choose an installation method:
 
-    a. **Basic Installation** (without HILARy):
+    a. Development Mode (package + dependencies):
     ```bash
     pip install -e .
     ```
-    This installs the package with core functionality. Use this if you don't need HILARy-based clustering.
+        
+    This installs the package in editable mode along with all base dependencies.
 
-    b. **Full Installation** (with HILARy):
+    b. Full Installation (package + dependencies + optional extras):
     ```bash
     pip install -e ".[hilary]"
     ```
-    This includes the optional HILARy package for advanced probabilistic clone assignment.
+    This installs the package, base dependencies, AND the optional hilary package.
+    Use this if you need the hilary integration.
 
-    c. **All Optional Dependencies**:
-    ```bash
-    pip install -e ".[all]"
-    ```
-    Installs all optional dependencies (currently includes hilary).
-
-    d. **Development Mode** (with requirements.txt):
-    ```bash
-    pip install -e .
-    pip install -r requirements.txt
-    ```
-    Use this if you plan to modify the package code.
-
-All methods install the package in "editable" mode (-e flag), meaning any changes to the source code will be reflected immediately without reinstalling.
-
-### Optional Features
-
-#### HILARy Integration
-
-The package includes optional support for [HILARy](https://github.com/statbiophys/HILARy) (Hierarchical Inference of Lineage in Adaptive Repertoires), a probabilistic method for BCR clone assignment. To use HILARy features:
-
-1. Install with HILARy support: `pip install -e ".[hilary]"` or `pip install hilary`
-2. Use the `assign_clones_hilary()` function
-
-If you try to use HILARy functions without installing the package, you'll get a helpful error message with installation instructions.
+Both methods install the package in "editable" mode (-e flag), meaning any changes to the source code will be reflected immediately without reinstalling.
 
 ## Quick Start
 
@@ -100,11 +78,25 @@ bcr_clones.plot_clone_distributions(
     heavy_clone_col='heavy_clone_id',
     figsize=(11, 4)
 )
+
+See quick_start.ipynb for more.
+
 ```
 
 ## Documentation
 
-For detailed documentation and examples, see the bcr_clones_example_notebook_format.ipynb notebook (or bcr_clones_example.py script) in the repository.
+For detailed documentation and examples, see the extended_examples_notebook.ipynb notebook (or extended_examples.py script) in the repository.
+
+## Optional Features
+
+#### HILARy Integration
+
+The package includes optional support for [HILARy](https://github.com/statbiophys/HILARy) (Hierarchical Inference of Lineage in Adaptive Repertoires), a probabilistic method for BCR clone assignment. To use HILARy features:
+
+1. Install with HILARy support: `pip install -e ".[hilary]"` or `pip install hilary`
+2. Use the `assign_clones_hilary()` function
+
+If you try to use HILARy functions without installing the package, you'll get a helpful error message with installation instructions.
 
 ## License
 
